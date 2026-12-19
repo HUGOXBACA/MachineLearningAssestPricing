@@ -1,9 +1,12 @@
-# Machine Learning for Asset Pricing and Management
+# Machine Learning for Asset Pricing and Management (MLAP)
 
-## What's this? 
-A repo dedicated to ML AP&Mgnt. This repo will be used to apply
-machine learning (mostly from scratch) to assest pricing and management.
+## What's This?
 
-Read the contributingguidelines.md to contribute.
+A repository dedicated to **Machine Learning for Asset Pricing and Management**, implementing quantitative models, statistical estimators, and numerical solvers **mostly from scratch** with minimal external dependencies. Grounded in the mathematical rigor of Henry Shellhorn's *Machine Learning for Asset Pricing and Management*, the codebase pairs **Python 3.11** and **C++20** to emphasize first-principles derivations, numerical stability, and verifiable invariants.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request for standards on from-scratch math, Python 3.11 and C++20 style/tooling, commit conventions, and AI disclosure.
 
 Best of luck!
+
