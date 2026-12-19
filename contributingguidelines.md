@@ -1,15 +1,16 @@
 # Contribution guidelines for the repo MLAP
+## General 
+Indent your code blocks with 4 spaces.
+No trailing parenthesis.
+use blank lines sparingly. Avoid white space.
+Avoid blank characters.
+if using ai, note the model.
 ## Python
 Use python3.11, c++ 20. 
 Use PEP8 style(url:https://peps.python.org/pep-0008/), google python style (url:https://google.github.io/styleguide/pyguide.html), mypy, pylint, flake8, use type hinting. 
 When using python, the maximum line length is 80 characters.
-Indent your code blocks with 4 spaces.
-No trailing parenthesis. 
-use blank lines sparingly. Avoid white space.
-Avoid blank characters.
 Aim for an 8.0/10 for mypy. 
 Aim for a 80% test success.
-if using ai, note the model.
 ## C/C++
 Use pep7 for c code(url:https://peps.python.org/pep-0007/), c++ use google style (url:https://google.github.io/styleguide/cppguide.html).
 clang-format - Formats C/C++ code according to a coding style (Google, LLVM, Mozilla, Webkit, and Chromium available)
