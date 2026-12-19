@@ -143,3 +143,4 @@ Or run the underlying commands directly:
 * **Python 3.11:** Run `mypy`, `pylint` (target score >= 8.0/10), and `flake8` against `python/`, enforcing the 80-character line limit, type hints, and `CONTRIBUTING.md` style rules.
 * **C++20:** Run `clang-format --dry-run --Werror`, `clang-tidy -p build/cpp`, `cppcheck --project=build/cpp/compile_commands.json`, and `cpplint` before opening a pull request.
 ```
+'EOF'
