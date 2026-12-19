@@ -1,0 +1,50 @@
+.PHONY: help build-cpp test-cpp lint-cpp test-py lint-py test lint check clean
+
+PYTHON ?= python3.11
+VENV_BIN ?= .venv/bin
+PYTEST ?= $(if $(wildcard $(VENV_BIN)/pytest),$(VENV_BIN)/pytest,pytest)
+MYPY ?= $(if $(wildcard $(VENV_BIN)/mypy),$(VENV_BIN)/mypy,mypy)
+PYLINT ?= $(if $(wildcard $(VENV_BIN)/pylint),$(VENV_BIN)/pylint,pylint)
+FLAKE8 ?= $(if $(wildcard $(VENV_BIN)/flake8),$(VENV_BIN)/flake8,flake8)
+
+CPP_BUILD_DIR ?= build/cpp
+CMAKE_BUILD_TYPE ?= Release
+
+help:
+	@echo "Targets: build-cpp test-cpp lint-cpp test-py lint-py test lint check clean"
+
+build-cpp:
+	cmake -S cpp -B $(CPP_BUILD_DIR) \
+		-DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE) \
+		-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+	cmake --build $(CPP_BUILD_DIR) -j
+
+test-cpp: build-cpp
+	ctest --test-dir $(CPP_BUILD_DIR) --output-on-failure
+
+lint-cpp: build-cpp
+	find cpp/include cpp/src cpp/tests -type f \( -name '*.hpp' -o -name '*.cpp' \) \
+		| xargs -r clang-format --dry-run --Werror
+	find cpp/include cpp/src cpp/tests -type f \( -name '*.hpp' -o -name '*.cpp' \) \
+		| xargs -r clang-tidy -p $(CPP_BUILD_DIR)
+	cppcheck --project=$(CPP_BUILD_DIR)/compile_commands.json --quiet
+	find cpp/include cpp/src cpp/tests -type f \( -name '*.hpp' -o -name '*.cpp' \) \
+		| xargs -r cpplint
+
+test-py:
+	$(PYTEST) python/tests
+
+lint-py:
+	$(MYPY)
+	$(PYLINT) python/mlap
+	$(FLAKE8) python
+
+test: test-py test-cpp
+
+lint: lint-py lint-cpp
+
+check: lint test
+
+clean:
+	rm -rf $(CPP_BUILD_DIR)
+

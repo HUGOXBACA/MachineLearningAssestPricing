@@ -1,0 +1,71 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions / compiled Python bindings
+*.so
+*.pyd
+*.dylib
+
+# Virtual environments & local Python packaging artifacts
+.venv/
+venv/
+ENV/
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Python test, type-check, lint, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+*.cover
+.hypothesis/
+
+# CMake & C++20 build / test / static-analysis artifacts
+build/cpp/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Testing/
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.out
+*.dSYM/
+*.pdb
+*.ilk
+
+# Local market data, backtest outputs, logs, and scratch notebooks
+data/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.log
+*.ipynb_checkpoints/
+
+# Editor / IDE & OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+

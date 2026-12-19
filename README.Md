@@ -1,3 +1,4 @@
+```markdown
 # Machine Learning for Asset Pricing and Management (MLAP)
 
 ## What's This?
@@ -27,8 +28,11 @@ MLAP/
 ├── scripts/                 # Dev utilities, benchmark runners, and lint wrappers
 ├── .gitignore
 ├── CONTRIBUTING.md
+├── Makefile                 # Unified entry points for build, test, and lint targets
 ├── pyproject.toml           # Python 3.11 tooling config (mypy, pylint, flake8, pytest)
 └── README.md
+```
+
 ---
 
 ## Branching: Chapter vs. Module Branches & Safe Navigation
@@ -73,6 +77,7 @@ git rebase main
 
 * **Python 3.11** (`python3.11` and `venv`)
 * **C++20 compiler** (GCC, Clang, or MSVC supporting `-std=c++20`) and **CMake** (3.20+)
+* **Make** (optional convenience wrapper; direct `cmake`, `ctest`, and Python commands work standalone)
 
 ### Python 3.11 Setup
 
@@ -89,7 +94,13 @@ Install the Python test, typing, and linting packages configured in `pyproject.t
 
 ### C++20 Build
 
-Configure CMake with `compile_commands.json` enabled (for `clang-tidy` and `cppcheck`) and build the C++20 targets:
+Build via `Make` or run CMake directly with `compile_commands.json` enabled (for `clang-tidy` and `cppcheck`):
+
+```bash
+make build-cpp
+```
+
+Or directly with CMake:
 
 ```bash
 cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
@@ -100,21 +111,33 @@ cmake --build build/cpp -j
 
 ## Testing & Quality Checks
 
+You can run the full suite or individual checks using the `Makefile` targets (`make check`, `make test`, `make lint`) or invoke the underlying tools directly.
+
 ### Running Tests
 
-Run Python unit, mathematical invariant, and differential tests:
+Run both Python and C++20 test suites via `make test`:
+
+```bash
+make test
+```
+
+Or run the suites directly:
 
 ```bash
 pytest python/tests
-```
-
-Run C++20 tests via CTest:
-
-```bash
 ctest --test-dir build/cpp --output-on-failure
 ```
 
 ### Static Analysis & Style Checks
+
+Run all linters, formatters, type checkers, and static analyzers via `make lint`—or run `make check` to run `lint` followed by `test`:
+
+```bash
+make lint
+make check
+```
+
+Or run the underlying commands directly:
 
 * **Python 3.11:** Run `mypy`, `pylint` (target score >= 8.0/10), and `flake8` against `python/`, enforcing the 80-character line limit, type hints, and `CONTRIBUTING.md` style rules.
 * **C++20:** Run `clang-format --dry-run --Werror`, `clang-tidy -p build/cpp`, `cppcheck --project=build/cpp/compile_commands.json`, and `cpplint` before opening a pull request.
