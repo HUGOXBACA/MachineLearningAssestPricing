@@ -143,5 +143,3 @@ MD
 EOF
 bash write_readme.sh && rm write_readme.sh
 ```
-
-*(Note: Because `README.md` itself contains triple-backtick code fences, using `<<'MD'` as the inner delimiter avoids closing the outer block early.)*
