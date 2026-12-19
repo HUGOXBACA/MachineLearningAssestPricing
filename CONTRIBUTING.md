@@ -88,6 +88,7 @@ Follow the **NumPy Development Workflow** for branching, PR hygiene, and commit 
 ```text
 [module.submodule/file] STDACRO: string message.
 
+---
 ## Branching & Navigation
 
 Use **chapter branches** for work tied to a specific chapter or topic in Henry Shellhorn's *Machine Learning for Asset Pricing and Management*, and **module/feature branches** for shared code, C++20/Python bindings, build/CI changes, or cross-chapter fixes.

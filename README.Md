@@ -29,4 +29,93 @@ MLAP/
 ├── CONTRIBUTING.md
 ├── pyproject.toml           # Python 3.11 tooling config (mypy, pylint, flake8, pytest)
 └── README.md
+---
 
+## Branching: Chapter vs. Module Branches & Safe Navigation
+
+Choose your branch type based on whether your work belongs to a specific book chapter or shared repository infrastructure:
+
+* **Chapter branches (`ch<NN>-<slug>`):** Use for self-contained implementations, worked examples, and exercises tied to a specific chapter or topic (for example, `ch03-factor-models`).
+* **Module branches (`<type>/<module>-<slug>`):** Use for shared math kernels, Python/C++20 bindings, build/CI changes, or cross-chapter fixes (for example, `feat/cpp-linalg-solvers` or `fix/python-rng-seed`).
+
+### Navigating and Creating Branches Safely
+
+Always start new work from an updated `main` branch:
+
+```bash
+# 1. Switch to main and pull latest remote commits
+git switch main
+git pull --ff-only origin main
+
+# 2. Create and switch to a chapter or module branch
+git switch -c ch03-factor-models
+# or: git switch -c feat/cpp-linalg-solvers
+```
+
+To inspect branches, switch contexts, or keep a branch synced with `main`:
+
+```bash
+# List local and remote branches
+git branch -a
+
+# Switch to another branch (ensure working tree is clean or stashed first)
+git switch <branch-name>
+
+# Rebase current branch onto latest main
+git rebase main
+```
+
+---
+
+## Build Steps
+
+### Prerequisites
+
+* **Python 3.11** (`python3.11` and `venv`)
+* **C++20 compiler** (GCC, Clang, or MSVC supporting `-std=c++20`) and **CMake** (3.20+)
+
+### Python 3.11 Setup
+
+Create and activate an isolated Python 3.11 virtual environment, then install the project in editable mode along with development tools:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e . --no-build-isolation
+```
+
+Install the Python test, typing, and linting packages configured in `pyproject.toml` (`pytest`, `mypy`, `pylint`, `flake8`) into `.venv` before running local checks.
+
+### C++20 Build
+
+Configure CMake with `compile_commands.json` enabled (for `clang-tidy` and `cppcheck`) and build the C++20 targets:
+
+```bash
+cmake -S cpp -B build/cpp -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build/cpp -j
+```
+
+---
+
+## Testing & Quality Checks
+
+### Running Tests
+
+Run Python unit, mathematical invariant, and differential tests:
+
+```bash
+pytest python/tests
+```
+
+Run C++20 tests via CTest:
+
+```bash
+ctest --test-dir build/cpp --output-on-failure
+```
+
+### Static Analysis & Style Checks
+
+* **Python 3.11:** Run `mypy`, `pylint` (target score >= 8.0/10), and `flake8` against `python/`, enforcing the 80-character line limit, type hints, and `CONTRIBUTING.md` style rules.
+* **C++20:** Run `clang-format --dry-run --Werror`, `clang-tidy -p build/cpp`, `cppcheck --project=build/cpp/compile_commands.json`, and `cpplint` before opening a pull request.
+```
